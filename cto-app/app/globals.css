@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #F5F4EE;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F8F7F2;
+  --bg-subtle: #EEEEDD;
+  --border: #E2E2DA;
+  --border-bright: #CACAC0;
+  --sidebar-bg: #1B3A2D;
+  --accent: #1B3A2D;
+  --accent-medium: #2D5C45;
+  --accent-light: #4CAF82;
+  --text-primary: #1A1A1A;
+  --text-secondary: #656560;
+  --text-muted: #9A9A90;
+  --error: #E05A2B;
+  --warning: #F59E0B;
+  --success: #4CAF82;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-bright);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-medium);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.loading-shimmer {
+  background: linear-gradient(90deg, #F5F4EE 25%, #EEEEDD 50%, #F5F4EE 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
